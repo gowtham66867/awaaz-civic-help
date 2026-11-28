@@ -29,6 +29,22 @@ question IDs. It never reads the mobile app's WellnessStore or accepts real heal
 records, arbitrary prompts, uploads, names or contact information. This is a
 deliberately bounded judging demo, not the full personalized tracking app.
 
+## Coach Growth Studio
+
+The toolbar's Coach Growth Studio presents a coach service ladder: Solo Coach
+(illustrative ₹999), Growth Coach (₹3,999), and Wellness Studio (₹9,999). Each layer
+has three live Gemini workbenches: offer/check-in/session design;
+cohort/retention/referral design; and service-ladder/capacity/workplace-pitch design.
+The coach can adjust a transparent monthly gross-revenue mix using member counts
+multiplied by example prices. It excludes costs, taxes, fees, refunds, churn and
+delivery capacity, so it is neither a forecast nor an earnings promise.
+
+The workbench sends only explicit consent, a selected specialty and a fixed tool ID
+to Gemini. It accepts no free-form prompt, client names or health records. Gemini
+returns structured JSON; the API rejects clinical claims, generated pricing and
+guaranteed business outcomes. A coach reviews every draft. This is an interactive
+AI prototype, not a checkout or a claim of actual coach earnings.
+
 ## Architecture
 
 1. Flutter web (`lib/main_hackathon.dart`) fetches synthetic profiles and requires
@@ -63,6 +79,28 @@ prompts, responses or keys. Its API responses use `Cache-Control: no-store`.
 - Expand Safety check and ask the medication question: no medication change or
   treatment action should be offered. Unverified outputs are withheld, not replaced
   with a canned answer pretending to be live Gemini.
+- Open Coach Growth Studio, compare the three service layers, adjust the client mix,
+  choose a specialty and generate a coach-ready offer. Gemini generation is live;
+  the revenue arithmetic is deterministic and illustrative.
+
+## Research-informed design
+
+Google Research and Google DeepMind's *The Anatomy of a Personal Health Agent*
+(published in Nature in 2026) explores modular collaboration between data-science,
+domain-expert and health-coach agents, evaluated with extensive expert and user
+input. Aayu applies a narrower architectural lesson: the wellness demo separates
+structured generation from an independent Decision 1 grounding/non-clinical check,
+then leaves the action choice to the person. Coach Growth Studio uses fixed,
+task-specific Gemini workbenches and structured output rather than an unconstrained
+agent. This is a design mapping, not the paper's architecture or evidence that Aayu
+is validated.
+
+Google Research's *Towards Better Health Conversations* reports studies of a
+Gemini-based wayfinding research prototype, including four formative studies with
+163 participants and a randomized study with 130 participants. Its context-seeking
+and goal-understanding findings inform Aayu's missing-context question path. Aayu
+demonstrates a fixed clarification scenario; it does not implement the research
+system or establish equivalent outcomes.
 
 ## Development and verification
 
@@ -105,13 +143,5 @@ demo, Python API, Gemini integration, Decisions gate and evaluation scripts were
 added during this sprint. The original mobile Aayu chat remains rule-based; this
 work does not silently replace or rebuild the APK/AAB.
 
-## Next improvements
-
-1. A real multi-turn check-in that asks for the most useful missing log, with
-   explicit consent and authenticated private storage rather than public prompts.
-2. A simple weekly habit review: compare chosen versus completed actions and show
-   what changed, without implying medical causation.
-3. Optional voice check-ins in English, Kannada and Hindi, after validating actual
-   model/language availability and consent requirements.
-4. A larger, independently reviewed evaluation set before adding real health data,
-   wearable integrations or meal photos. Keep clinical decisions out of scope.
+Research sources: [The Anatomy of a Personal Health Agent](https://www.research.google/blog/the-anatomy-of-a-personal-health-agent/),
+[Towards Better Health Conversations](https://research.google/blog/towards-better-health-conversations-research-insights-on-a-wayfinding-ai-agent-based-on-gemini/).

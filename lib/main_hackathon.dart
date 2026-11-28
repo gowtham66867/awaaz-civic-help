@@ -5,6 +5,7 @@ import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/premium_screen.dart';
 import 'screens/foundations_screen.dart';
+import 'screens/coach_growth_screen.dart';
 
 void main() => runApp(const HackathonApp());
 
@@ -224,6 +225,12 @@ class _JudgeDemoState extends State<JudgeDemo> {
               onPressed: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                       builder: (_) => const PremiumScreen()))),
+          IconButton(
+              tooltip: 'Coach Growth Studio',
+              icon: const Icon(Icons.trending_up),
+              onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                      builder: (_) => const CoachGrowthScreen()))),
           IconButton(
               tooltip: 'Refresh connection',
               onPressed: _busy || _loading ? null : _load,

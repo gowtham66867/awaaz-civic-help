@@ -223,6 +223,8 @@ from workspace_features import router as features_router
 app.include_router(features_router)
 from coach_drafts import router as drafts_router
 app.include_router(drafts_router)
+from coach_studio import router as coach_studio_router
+app.include_router(coach_studio_router)
 
 # Browser workspace for clients, coaches and admins (served from the same origin).
 workspace_web = Path(__file__).parent / "workspace_web"

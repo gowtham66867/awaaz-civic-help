@@ -1,29 +1,23 @@
-# Aayu submission video
+# Aayu coach-growth submission video
 
 ## Narration
 
-Most wellness apps collect numbers. Holistic Wellness helps turn everyday signals into one small next step.
+Wellness coaches do not need one more dashboard. They need a better way to turn their expertise into repeatable client experiences, without losing the human relationship at the center.
 
-Meet Aayu. In this live submission demo, Alex is synthetic. A short night, a twenty-minute walk, a self-reported stress check, and breakfast form the context.
+In the live Coach Growth Studio, a coach can explore three service layers, adjust the example client mix, and see transparent gross monthly revenue arithmetic. The calculation is only an illustration, before costs, taxes, fees, churn, or capacity. It is not a forecast or a promise.
 
-With consent, Gemini 4 Neon turns those four source logs into practical, optional habit ideas. Gemini Decision 1 independently checks whether a suggestion is grounded and stays within non-clinical boundaries. If context is missing, Aayu asks. If a question crosses into medical advice, Aayu steps back.
+The Solo Coach layer helps package one-to-one services, create simple check-ins, and draft reusable sessions. Growth Coach adds cohort design, thoughtful client re-engagement, and referral ideas. Wellness Studio helps shape a service ladder, plan delivery capacity, and pitch a workplace program. Each workbench makes a live Gemini call and returns a structured first draft for the coach to review.
 
-The wider Holistic Wellness vision brings food, movement, sleep, stress, and community into one steady practice. Track what matters to you, and make progress without demanding perfection.
+Google Research's Anatomy of a Personal Health Agent explores distinct data, domain, and coaching roles. Towards Better Health Conversations studies how useful context-seeking can make conversations more relevant. Aayu borrows these design ideas narrowly: separate generation from review, ask when a wellness demo lacks context, and keep the coach responsible for what gets delivered. Those studies do not validate Aayu or promise better business results.
 
-Together, we grow stronger. The roadmap explores transparent membership tiers, AI-assisted tools for coaches, and human coaching for people who want deeper support. Those are future capabilities, not live features in this submission demo.
+Aayu helps coaches spend less time starting from a blank page and more time shaping thoughtful client experiences. Try the live Coach Growth Studio at holistic-wellness-310932231256.us-central1.run.app. Together, we grow stronger.
 
-Today, the public prototype is deliberately bounded: synthetic profiles, consent before sharing, device-local demo choices, and no real health records, live payments, or wearable connections. It is a considered starting point for wellness that feels personal and keeps small steps in view.
+## Storyboard
 
-Holistic Wellness. Together, we grow stronger. Explore the live demo at holistic-wellness-310932231256.us-central1.run.app.
+1. A short Gemini Omni morning-walk opener sets a human, coach-first tone.
+2. A screenshot of the deployed Coach Growth Studio shows the illustrative gross-revenue calculator and the live Gemini workbench.
+3. Three service layers reveal nine live, structured Gemini workbenches.
+4. Two Google Research papers map to task separation, review and context-seeking; the slide explicitly says the research does not validate Aayu.
+5. A clean close directs judges to the live Cloud Run demo.
 
-## Storyboard and implementation notes
-
-1. Cinematic morning movement opener generated with Gemini Omni 1.2 Flash; no logos or generated claims.
-2. Actual deployed synthetic check-in UI and its four source logs.
-3. Consent-to-Gemini-to-Decision-1 flow, showing the grounded-response gate.
-4. Safety and privacy boundaries visible in the live demo.
-5. Food, movement, sleep, stress, and community as the product's broader foundation.
-6. Future membership/coaching direction, explicitly labeled as roadmap.
-7. Live demo URL and hackathon submission close.
-
-Voiceover generated with Gemini 3.8 Flash TTS (Kore). Video opening generated with Gemini Omni 1.2 Flash. Product screenshots are from the live Cloud Run demo; the video is edited locally with FFmpeg. All example health signals are synthetic. No user records are included.
+Voiceover uses Gemini 3.8 Flash TTS (Kore); the existing Gemini Omni 1.2 Flash opening is reused. Product UI is captured from the deployed Cloud Run demo. Story graphics are locally composed and edited with FFmpeg. All monetary figures are coach-entered examples; all user health signals, if shown, are synthetic. No earnings, health outcomes, payment processing or research endorsement is claimed.

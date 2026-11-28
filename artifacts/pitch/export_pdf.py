@@ -1,8 +1,7 @@
 from pathlib import Path
 
-from reportlab.lib.colors import HexColor, Color, white
+from reportlab.lib.colors import HexColor, white
 from reportlab.pdfgen.canvas import Canvas
-
 
 OUT = Path(__file__).parent / "Holistic-Wellness-Gemini-Sprint-Pitch.pdf"
 W, H = 1280, 720
@@ -52,117 +51,117 @@ def base(c, n, label):
 
 
 def slide1(c):
-    base(c, 1, "The idea")
-    txt(c, 58, 560, "Your wellness data is", 54, INK, "Helvetica-Bold")
-    txt(c, 58, 496, "not the next step.", 54, INK, "Helvetica-Bold")
-    txt(c, 60, 442, "Aayu turns everyday check-ins into one small,", 23, MUTED)
-    txt(c, 60, 410, "evidence-linked action you choose for today.", 23, MUTED)
-
-    # A visual metaphor: four separate signals flow into one manageable action.
-    rr(c, 60, 205, 700, 158, white, 18, LINE)
-    txt(c, 88, 329, "A DAY, IN FOUR SIGNALS", 12, GREEN, "Helvetica-Bold")
-    labels = [("SLEEP", "5h", GREEN), ("MOVE", "20 min", CORAL),
-              ("STRESS", "4 / 5", HexColor("#D6A62C")), ("MEAL", "Oats + fruit", INK)]
-    for i, (label, value, col) in enumerate(labels):
-        x = 90 + i * 158
-        c.setFillColor(col)
-        c.circle(x + 8, 282, 7, fill=1, stroke=0)
-        txt(c, x + 23, 277, label, 11, MUTED, "Helvetica-Bold")
-        txt(c, x, 241, value, 19, TEXT, "Helvetica-Bold")
-        if i < 3:
-            line(c, x + 80, 267, x + 142, 267, LINE, 2)
-
-    rr(c, 790, 205, 430, 158, INK, 18)
-    txt(c, 822, 329, "TODAY'S CHOICE", 12, LIME, "Helvetica-Bold")
-    txt(c, 822, 286, "Take a short,", 25, white, "Helvetica-Bold")
-    txt(c, 822, 254, "gentle walk.", 25, white, "Helvetica-Bold")
-    txt(c, 822, 222, "Grounded in yesterday's movement log", 13, HexColor("#C4D8D1"))
-
-    rr(c, 60, 100, 1160, 62, MINT, 14)
-    txt(c, 86, 124, "The promise", 13, GREEN, "Helvetica-Bold")
-    txt(c, 215, 122, "Less tracking fatigue. More doable, user-owned follow-through.", 18, INK)
+    base(c, 1, "Coach growth")
+    txt(c, 58, 570, "Coach expertise,", 50, INK, "Helvetica-Bold")
+    txt(c, 58, 512, "packaged to grow.", 50, INK, "Helvetica-Bold")
+    txt(c, 60, 464, "Aayu helps wellness coaches turn one-to-one know-how", 20, MUTED)
+    txt(c, 60, 435, "into clear offers, group programs, and repeatable delivery.", 20, MUTED)
+    rr(c, 60, 174, 760, 220, white, 16, LINE)
+    txt(c, 88, 360, "A COACH'S SERVICE LADDER", 12, GREEN, "Helvetica-Bold")
+    line(c, 88, 337, 792, 337)
+    for x, label in [(88, "LAYER"), (310, "EXAMPLE PRICE"), (493, "MEMBERS"), (652, "GROSS / MO")]:
+        txt(c, x, 310, label, 11, MUTED, "Helvetica-Bold")
+    rows = [("Solo Coach", "INR 999", "20", "INR 19,980", GREEN),
+            ("Growth Coach", "INR 3,999", "8", "INR 31,992", CORAL),
+            ("Wellness Studio", "INR 9,999", "2", "INR 19,998", HexColor("#B58A22"))]
+    for i, (name, price, members, gross, color) in enumerate(rows):
+        yy = 280 - i * 46
+        c.setFillColor(color)
+        c.circle(94, yy + 3, 5, fill=1, stroke=0)
+        txt(c, 108, yy - 3, name, 15, INK, "Helvetica-Bold")
+        txt(c, 310, yy - 3, price, 14, TEXT)
+        txt(c, 514, yy - 3, members, 14, TEXT)
+        txt(c, 652, yy - 3, gross, 14, INK, "Helvetica-Bold")
+    rr(c, 850, 174, 370, 220, INK, 16)
+    txt(c, 882, 352, "ILLUSTRATIVE GROSS / MONTH", 11, LIME, "Helvetica-Bold")
+    txt(c, 882, 286, "INR 71,970", 36, white, "Helvetica-Bold")
+    txt(c, 882, 248, "Coach-adjusted member mix", 16, HexColor("#D7E8E0"))
+    txt(c, 882, 214, "Not a forecast or income promise", 12, HexColor("#D7E8E0"))
+    rr(c, 60, 92, 1160, 54, MINT, 13)
+    txt(c, 84, 113, "Clear offers", 15, INK, "Helvetica-Bold")
+    txt(c, 220, 113, "More repeatable delivery", 15, INK, "Helvetica-Bold")
+    txt(c, 479, 113, "More time for human coaching", 15, INK, "Helvetica-Bold")
+    txt(c, 84, 96, "Gross excludes fees, taxes, costs, refunds, churn and capacity limits.", 11, MUTED)
     c.showPage()
 
 
 def slide2(c):
-    base(c, 2, "How it works")
-    txt(c, 58, 590, "A grounded coaching loop", 38, INK, "Helvetica-Bold")
-    txt(c, 60, 553, "From a check-in to a user-approved action, with a verification gate in between.", 17, MUTED)
-
+    base(c, 2, "Gemini workbenches")
+    txt(c, 58, 590, "Nine Gemini workbenches. Three coach layers.", 34, INK, "Helvetica-Bold")
+    txt(c, 60, 553, "Each draft is built to be edited, delivered, and owned by the coach.", 17, MUTED)
     cards = [
-        ("01", "Consent", "User opts in to share\na synthetic check-in", GREEN),
-        ("02", "Context", "Four logs + one fixed\nquestion are sent", HexColor("#287B91")),
-        ("03", "Gemini 4 Neon", "Returns structured\nideas with source IDs", HexColor("#A17013")),
-        ("04", "Decision 1", "Checks grounding +\nnon-clinical boundaries", HexColor("#B95C45")),
-        ("05", "Your choice", "Review, confirm, save\nlocally on this device", INK),
+        ("01  SOLO COACH", "INR 999 / month example", GREEN,
+         [("Offer Architect", "Package your expertise"),
+          ("Check-in Composer", "Create repeatable accountability"),
+          ("Session Builder", "Draft reusable session outlines")]),
+        ("02  GROWTH COACH", "INR 3,999 / month example", HexColor("#287B91"),
+         [("Cohort Blueprint", "Structure group delivery"),
+          ("Retention Writer", "Re-engage with care"),
+          ("Referral Designer", "Invite ethical word of mouth")]),
+        ("03  WELLNESS STUDIO", "INR 9,999 / month example", HexColor("#B58A22"),
+         [("Service Ladder", "Clarify offer boundaries"),
+          ("Capacity Playbook", "Plan a repeatable rhythm"),
+          ("Workplace Pitch", "Package a team program")]),
     ]
-    x0, y, cw, ch, gap = 58, 330, 218, 150, 16
-    for i, (num, title, body, col) in enumerate(cards):
-        x = x0 + i * (cw + gap)
+    for i, (title, price, col, tools) in enumerate(cards):
+        x, y, cw, ch = 58 + i * 387, 204, 370, 294
         rr(c, x, y, cw, ch, white, 14, LINE)
         c.setFillColor(col)
-        c.circle(x + 26, y + 116, 15, fill=1, stroke=0)
-        c.setFillColor(white)
-        c.setFont("Helvetica-Bold", 10)
-        c.drawCentredString(x + 26, y + 112, num)
-        txt(c, x + 18, y + 79, title, 17, INK, "Helvetica-Bold")
-        for j, row in enumerate(body.split("\n")):
-            txt(c, x + 18, y + 48 - j * 20, row, 13, MUTED)
-        if i < len(cards) - 1:
-            line(c, x + cw + 2, y + 75, x + cw + gap - 4, y + 75, GREEN, 2)
-
-    rr(c, 58, 145, 570, 132, MINT, 14)
-    txt(c, 84, 242, "WHEN CONTEXT IS MISSING", 12, GREEN, "Helvetica-Bold")
-    txt(c, 84, 207, "Aayu asks a follow-up instead of guessing.", 19, INK, "Helvetica-Bold")
-    txt(c, 84, 177, "Example: no sleep or stress log → ask what is missing.", 14, MUTED)
-    rr(c, 650, 145, 570, 132, HexColor("#FFF0E9"), 14)
-    txt(c, 676, 242, "WHEN A REQUEST CROSSES A LINE", 12, HexColor("#B95C45"), "Helvetica-Bold")
-    txt(c, 676, 207, "No medication changes or treatment advice.", 19, INK, "Helvetica-Bold")
-    txt(c, 676, 177, "Unsafe or unverified output is withheld from the user.", 14, MUTED)
-
-    txt(c, 60, 96, "Prototype boundary", 12, GREEN, "Helvetica-Bold")
-    txt(c, 190, 94, "Three fixed synthetic profiles. No real health records or free-form prompt input.", 14, MUTED)
+        c.roundRect(x, y + ch - 62, cw, 62, 14, fill=1, stroke=0)
+        c.rect(x, y + ch - 62, cw, 14, fill=1, stroke=0)
+        txt(c, x + 20, y + ch - 30, title, 16, white, "Helvetica-Bold")
+        txt(c, x + 20, y + ch - 51, price, 12, HexColor("#F4FAF6"))
+        for j, (tool, desc) in enumerate(tools):
+            yy = y + ch - 105 - j * 66
+            txt(c, x + 20, yy, tool, 15, INK, "Helvetica-Bold")
+            txt(c, x + 20, yy - 21, desc, 12, MUTED)
+            if j < 2:
+                line(c, x + 20, yy - 33, x + cw - 20, yy - 33)
+    rr(c, 58, 100, 1164, 74, MINT, 13)
+    txt(c, 80, 148, "LIVE IN THE SHOWCASE", 11, GREEN, "Helvetica-Bold")
+    txt(c, 80, 122, "Select a layer → choose a Gemini workflow → get a structured coach-ready draft.", 16, INK)
+    txt(c, 80, 104, "Only specialty + tool choice are sent. No client identifiers or health records.", 11, MUTED)
     c.showPage()
 
 
 def slide3(c):
-    base(c, 3, "Built and tested")
-    txt(c, 58, 590, "A live, bounded prototype", 38, INK, "Helvetica-Bold")
-    txt(c, 60, 553, "The model is useful because its suggestions are inspectable, checked, and optional.", 17, MUTED)
-    txt(c, 60, 527, "Gemini is Google DeepMind's model family; the app does not call a separate DeepMind service.", 12, MUTED)
-
-    rr(c, 58, 220, 550, 290, white, 14, LINE)
-    txt(c, 84, 470, "GOOGLE STACK", 12, GREEN, "Helvetica-Bold")
-    rows = [
-        ("Gemini 4 Neon", "Structured wellness suggestions"),
-        ("Gemini Decision 1", "Grounding + non-clinical check"),
-        ("Cloud Run", "Hosts Flutter web + FastAPI"),
-        ("Secret Manager", "Keeps model credential server-side"),
-    ]
-    for i, (title, desc) in enumerate(rows):
-        yy = 423 - i * 52
-        txt(c, 84, yy, title, 17, INK, "Helvetica-Bold")
-        txt(c, 84, yy - 20, desc, 13, MUTED)
-        if i < len(rows) - 1:
-            line(c, 84, yy - 31, 575, yy - 31)
-    rr(c, 638, 360, 582, 150, INK, 14)
-    txt(c, 666, 470, "TRY THE LIVE DEMO", 12, LIME, "Helvetica-Bold")
+    base(c, 3, "Research and trust")
+    txt(c, 58, 590, "Gemini does the busywork. The coach owns the relationship.", 31, INK, "Helvetica-Bold")
+    txt(c, 60, 553, "Research-informed design, a live model call, and a visible human decision point.", 16, MUTED)
+    flow = [("SPECIALTY", "Coach selects a field", GREEN),
+            ("GEMINI 4 NEON", "Structured task draft", HexColor("#287B91")),
+            ("GUARDRAILS", "Schema + claim checks", HexColor("#B95C45")),
+            ("COACH REVIEW", "Edit before delivery", INK)]
+    for i, (title, desc, col) in enumerate(flow):
+        x = 58 + i * 292
+        rr(c, x, 414, 264, 104, white, 13, LINE)
+        c.setFillColor(col)
+        c.circle(x + 25, 481, 8, fill=1, stroke=0)
+        txt(c, x + 44, 476, title, 12, col, "Helvetica-Bold")
+        txt(c, x + 20, 447, desc, 13, MUTED)
+        if i < 3:
+            line(c, x + 266, 464, x + 288, 464, GREEN, 2)
+    rr(c, 58, 184, 550, 198, white, 14, LINE)
+    txt(c, 82, 350, "RESEARCH GUIDES THE DESIGN", 12, GREEN, "Helvetica-Bold")
+    txt(c, 82, 319, "The Anatomy of a Personal Health Agent", 16, INK, "Helvetica-Bold")
+    txt(c, 82, 296, "Modular roles → separate generation and review.", 13, MUTED)
+    txt(c, 82, 260, "Towards Better Health Conversations", 16, INK, "Helvetica-Bold")
+    txt(c, 82, 237, "Context-seeking → ask when the demo lacks a signal.", 13, MUTED)
+    txt(c, 82, 205, "Research inspires design; it does not validate Aayu.", 11, HexColor("#94650F"), "Helvetica-Bold")
+    rr(c, 638, 184, 584, 198, INK, 14)
+    txt(c, 664, 350, "LIVE DEMO", 12, LIME, "Helvetica-Bold")
     link = "https://holistic-wellness-310932231256.us-central1.run.app"
     c.setFillColor(white)
-    c.setFont("Helvetica-Bold", 17)
-    c.drawString(666, 432, link)
-    c.linkURL(link, (660, 420, 1185, 455), relative=0)
-    txt(c, 666, 396, "Recovery plan → inspect sources → confirm action → reload.", 13, HexColor("#C4D8D1"))
-    txt(c, 666, 374, "Then try Taylor (missing context) and the medication safety check.", 12, HexColor("#C4D8D1"))
-
-    rr(c, 638, 220, 582, 118, MINT, 14)
-    txt(c, 666, 308, "WHAT WE HAVE ACTUALLY CHECKED", 12, GREEN, "Helvetica-Bold")
-    txt(c, 666, 276, "Live smoke checks: plan grounded; medication request refused.", 15, INK, "Helvetica-Bold")
-    txt(c, 666, 248, "Archived 10-case runs used an earlier model label and were mixed; see the note.", 12, MUTED)
-
-    rr(c, 58, 104, 1162, 78, HexColor("#FFF3D6"), 13)
-    txt(c, 84, 151, "HONEST SCOPE", 12, HexColor("#94650F"), "Helvetica-Bold")
-    txt(c, 84, 122, "Synthetic-only event demo. No clinical validation, real accounts, paid coaching, or live payments.", 15, INK)
+    c.setFont("Helvetica-Bold", 15)
+    c.drawString(664, 319, link)
+    c.linkURL(link, (660, 308, 1190, 340), relative=0)
+    txt(c, 664, 282, "Coach Studio: model a service mix + generate a live Gemini draft.", 13, HexColor("#D7E8E0"))
+    txt(c, 664, 256, "Coach reviews and adapts every output before sharing.", 12, HexColor("#D7E8E0"))
+    txt(c, 664, 218, "Cloud Run · Secret Manager · Gemini API", 12, HexColor("#D7E8E0"), "Helvetica-Bold")
+    txt(c, 664, 196, "Example revenue is gross, not guaranteed.", 10, HexColor("#D7E8E0"))
+    rr(c, 58, 100, 1164, 58, HexColor("#FFF3D6"), 13)
+    txt(c, 82, 134, "GEMINI MODEL FAMILY BY GOOGLE DEEPMIND", 11, HexColor("#94650F"), "Helvetica-Bold")
+    txt(c, 82, 111, "No endorsement claim, clinical validation, payment claim, or promised earnings.", 14, INK)
     c.showPage()
 
 

@@ -15,6 +15,36 @@ validation.
 | Coaching generation | Gemini 4 Neon, through Google's Gen AI Python SDK and Interactions API | Produces a bounded JSON response containing a short summary, up to three optional actions, reasons, supporting log IDs, a follow-up, and a safety label. |
 | Independent response check | Gemini Decision 1, through the Decisions API | Checks whether personal claims are grounded in the supplied logs and whether the reply stays within non-clinical wellness boundaries. Both checks must meet application thresholds or the candidate is withheld. |
 | Hosting and secret handling | Google Cloud Run and Secret Manager | Hosts the web/API demo and keeps the Gemini credential server-side; the browser never receives the model key. |
+| Coach Growth Studio | Gemini 4 Neon through the Interactions API | Generates structured, coach-editable business assets for a selected specialty and fixed workbench. The API rejects clinical claims, generated prices and guaranteed business outcomes. |
+
+The live coach workbenches are grouped into three illustrative service layers:
+
+- ₹999 Solo Coach: Offer Architect, Check-in Composer, Session Builder.
+- ₹3,999 Growth Coach: Cohort Blueprint, Retention Writer, Referral Designer.
+- ₹9,999 Wellness Studio: Service Ladder, Capacity Playbook, Workplace Wellness Pitch.
+
+These are coach-product examples, not configured subscriptions. A transparent
+calculator multiplies coach-entered member counts by example monthly prices; it
+shows gross revenue before costs, fees, taxes, refunds, churn or capacity. It is
+not a forecast or earnings guarantee. AI generation is live; calculator arithmetic
+is deterministic. No client health data enters this workbench.
+
+## Research-to-design mapping
+
+Google Research's *The Anatomy of a Personal Health Agent* (Nature, 2026) describes
+a research framework with data-science, domain-expert and health-coach roles and
+reports extensive human and automated evaluation. Aayu borrows only the design
+principle of separating responsibilities: the wellness demo generates a structured
+candidate, then Decision 1 checks grounding and non-clinical boundaries before the
+person can choose it. The coach workbench limits each Gemini task to one defined
+job and structured output. Aayu is not the paper's architecture, and the paper's
+results do not validate Aayu.
+
+Google Research's *Towards Better Health Conversations* studies a Gemini-based
+wayfinding research prototype and reports context-seeking/goal-understanding
+benefits in user studies. That informs the demo's missing-context branch, which
+asks a follow-up rather than inventing absent sleep or stress data. The live demo
+is a fixed synthetic scenario, not the Wayfinding system or an equivalent study.
 
 ## Submission video
 
@@ -45,11 +75,9 @@ correctness. A model-based verifier can also make mistakes.
 ## Development use
 
 Gemini 4 Neon was also used as a development assistant for prompt iteration and
-review, including review artifacts for the wellness prompt and the prototype's
-Paytm adapter. Generated suggestions were checked against the code and tests; the
-artifacts are records of model contributions, not proof that a payment provider
-is live. Razorpay live payments, Paytm staging checkout, Sarvam voice, and paid
-personal coaching are not enabled in the public judging demo.
+review, including review artifacts for the wellness prompt and payment adapter.
+Generated suggestions were checked against the code and tests; these artifacts are
+records of model contributions, not proof of payment-provider availability.
 
 ## Google DeepMind attribution
 
@@ -60,7 +88,9 @@ framework, or claim that DeepMind endorsed or validated Aayu. Google Cloud is th
 hosting/secret-management platform, distinct from the model calls.
 
 References: [Gemini API developer documentation](https://ai.google.dev/gemini-api/docs),
-[Google Cloud generative AI overview](https://cloud.google.com/ai/generative-ai).
+[Google Cloud generative AI overview](https://cloud.google.com/ai/generative-ai),
+[Google Research: The Anatomy of a Personal Health Agent](https://www.research.google/blog/the-anatomy-of-a-personal-health-agent/),
+[Google Research: Towards Better Health Conversations](https://research.google/blog/towards-better-health-conversations-research-insights-on-a-wayfinding-ai-agent-based-on-gemini/).
 
 ## Evaluation evidence and limits
 

@@ -14,8 +14,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts/pitch"
-TMP = OUT / ".video-work"
-SCREEN = TMP / "live-checkin.png"
+TMP = OUT / ".coach-video-work"
 VIDEO = OUT / "Aayu-Submission-Video.mp4"
 API = "https://generativelanguage.googleapis.com/v1beta/interactions"
 KEY = os.environ.get("GEMINI_API_KEY")
@@ -33,59 +32,43 @@ MUTED = "#5c726c"
 
 SCENES = [
     {
-        "title": "A little more than tracking.",
-        "eyebrow": "HOLISTIC WELLNESS",
-        "body": "Turn everyday signals into one small, meaningful next step.",
-        "tag": "Aayu · a more considered wellness companion",
-        "voice": "Most wellness apps collect numbers. Holistic Wellness helps turn everyday signals into one small next step.",
+        "title": "Coach expertise, packaged to grow.",
+        "eyebrow": "HOLISTIC WELLNESS · AAYU",
+        "body": "Turn a coach's knowledge into clearer offers and more repeatable client care.",
+        "tag": "Together, we grow stronger.",
+        "voice": "Wellness coaches do not need one more dashboard. They need a better way to turn their expertise into repeatable client experiences, without losing the human relationship at the center.",
         "layout": "hero",
     },
     {
-        "title": "A check-in with context.",
-        "eyebrow": "THE LIVE DEMO · SYNTHETIC PROFILE",
-        "body": "Sleep, a walk, stress, and breakfast. Four source logs, together.",
-        "tag": "Alex is a synthetic demo profile",
-        "voice": "Meet Aayu. In this live submission demo, Alex is synthetic. A short night, a twenty-minute walk, a self-reported stress check, and breakfast form the context.",
-        "layout": "screen",
+        "title": "One studio. A service ladder.",
+        "eyebrow": "COACH GROWTH STUDIO · LIVE GEMINI DEMO",
+        "body": "Model a coaching offer mix, then create a coach-ready business draft with Gemini.",
+        "tag": "Specialty and tool choice only · no client records",
+        "voice": "In the live Coach Growth Studio, a coach can explore three service layers, adjust the example client mix, and see transparent gross monthly revenue arithmetic. The calculation is only an illustration, before costs, taxes, fees, churn, or capacity. It is not a forecast or a promise.",
+        "layout": "coach_studio",
     },
     {
-        "title": "A suggestion should earn trust.",
-        "eyebrow": "TWO-LAYER AI REVIEW",
-        "body": "Gemini 4 Neon proposes optional, source-linked habit ideas. Gemini Decision 1 checks grounding and non-clinical boundaries.",
-        "tag": "Consent first · human choice always",
-        "voice": "With consent, Gemini 4 Neon turns those four source logs into practical, optional habit ideas. Gemini Decision 1 independently checks whether a suggestion is grounded and stays within non-clinical boundaries. If context is missing, Aayu asks. If a question crosses into medical advice, Aayu steps back.",
-        "layout": "flow",
+        "title": "Three layers. Nine practical workbenches.",
+        "eyebrow": "GEMINI 4 NEON · STRUCTURED DRAFTS",
+        "body": "Solo: offers, check-ins, sessions. Growth: cohorts, retention, referrals. Studio: service ladder, capacity, workplace pitch.",
+        "tag": "The coach edits and owns every draft",
+        "voice": "The Solo Coach layer helps package one-to-one services, create simple check-ins, and draft reusable sessions. Growth Coach adds cohort design, thoughtful client re-engagement, and referral ideas. Wellness Studio helps shape a service ladder, plan delivery capacity, and pitch a workplace program. Each workbench makes a live Gemini call and returns a structured first draft for the coach to review.",
+        "layout": "coach_tools",
     },
     {
-        "title": "Whole-person wellness, one day at a time.",
-        "eyebrow": "THE HOLISTIC FOUNDATION",
-        "body": "Bring the habits that shape a day into one steady practice.",
-        "tag": "Consistency over perfection",
-        "voice": "The wider Holistic Wellness vision brings food, movement, sleep, stress, and community into one steady practice. Track what matters to you, and make progress without demanding perfection.",
-        "layout": "foundations",
+        "title": "Research informs the design. People stay in control.",
+        "eyebrow": "GOOGLE RESEARCH · GOOGLE DEEPMIND",
+        "body": "Modular tasks. Context before confident advice. Structured output and human review.",
+        "tag": "Research is inspiration, not product validation",
+        "voice": "Google Research's Anatomy of a Personal Health Agent explores distinct data, domain, and coaching roles. Towards Better Health Conversations studies how useful context-seeking can make conversations more relevant. Aayu borrows these design ideas narrowly: separate generation from review, ask when a wellness demo lacks context, and keep the coach responsible for what gets delivered. Those studies do not validate Aayu or promise better business results.",
+        "layout": "research",
     },
     {
-        "title": "Together, we grow stronger.",
-        "eyebrow": "A HUMAN-CENTRED ROADMAP",
-        "body": "Transparent membership tiers. AI-assisted coach tools. Human coaching for people who want deeper support.",
-        "tag": "Roadmap direction · not live in this demo",
-        "voice": "Together, we grow stronger. The roadmap explores transparent membership tiers, AI-assisted tools for coaches, and human coaching for people who want deeper support. Those are future capabilities, not live features in this submission demo.",
-        "layout": "roadmap",
-    },
-    {
-        "title": "Bounded by design.",
-        "eyebrow": "WHAT IS LIVE TODAY",
-        "body": "Synthetic profiles. Consent before sharing. Device-local demo choices. No real health records, live payments, or wearable connections.",
-        "tag": "Wellness support, not diagnosis or treatment",
-        "voice": "Today, the public prototype is deliberately bounded: synthetic profiles, consent before sharing, device-local demo choices, and no real health records, live payments, or wearable connections. It is a considered starting point for wellness that feels personal and keeps small steps in view.",
-        "layout": "guardrails",
-    },
-    {
-        "title": "Together, we grow stronger.",
-        "eyebrow": "HOLISTIC WELLNESS · AAYU",
-        "body": "Explore the live submission demo.",
+        "title": "Grow the practice. Keep the human at the heart.",
+        "eyebrow": "AAYU · HOLISTIC WELLNESS",
+        "body": "Clearer offers. Repeatable workflows. More room for thoughtful coaching.",
         "tag": "holistic-wellness-310932231256.us-central1.run.app",
-        "voice": "Holistic Wellness. Together, we grow stronger. Explore the live demo at holistic-wellness-310932231256.us-central1.run.app.",
+        "voice": "Aayu helps coaches spend less time starting from a blank page and more time shaping thoughtful client experiences. Try the live Coach Growth Studio at holistic-wellness-310932231256.us-central1.run.app. Together, we grow stronger.",
         "layout": "closing",
     },
 ]
@@ -175,11 +158,50 @@ def render_scene(index, scene):
         d.text((140, 192), scene["eyebrow"], font=font(21, True), fill=TEAL)
         text_block(d, scene["title"], (140, 252), font(54, True), INK, 1640, 10)
         text_block(d, scene["body"], (144, 384), font(28), MUTED, 1500, 10)
-        if layout == "screen":
-            im = Image.open(SCREEN).convert("RGB").resize((W, H), Image.Resampling.LANCZOS)
-            d = ImageDraw.Draw(im)
-            d.rounded_rectangle((720, 30, 1115, 94), radius=24, fill=FOREST)
-            d.text((750, 50), "SYNTHETIC DEMO", font=font(21, True), fill=WHITE)
+        if layout == "coach_studio":
+            # Accurate storyboard recreation of the live Flutter studio UI.
+            d.rectangle((0, 155, W, H), fill="#eef4f0")
+            d.text((120, 188), "Coach Growth Studio", font=font(25, True), fill=INK)
+            d.text((120, 250), "Build a coaching business clients can grow with", font=font(33, True), fill=INK)
+            d.text((122, 302), "Clear offers  ·  Repeatable delivery  ·  More time for coaching", font=font(21), fill=MUTED)
+            card(d, (120, 366, 735, 890), FOREST, radius=20)
+            d.text((152, 398), "Illustrative monthly offer mix", font=font(25, True), fill=WHITE)
+            d.text((152, 438), "Adjust sample client counts", font=font(18), fill="#d7e8e0")
+            mix = [("Solo Coach", "INR 999 / mo", "20 clients", "INR 19,980", TEAL),
+                   ("Growth Coach", "INR 3,999 / mo", "8 clients", "INR 31,992", "#287B91"),
+                   ("Wellness Studio", "INR 9,999 / mo", "2 clients", "INR 19,998", "#b58a22")]
+            for i, (name, price, count, gross, color) in enumerate(mix):
+                yy = 505 + i * 94
+                d.ellipse((154, yy + 3, 170, yy + 19), fill=color)
+                d.text((190, yy - 2), name, font=font(20, True), fill=WHITE)
+                d.text((190, yy + 30), f"{price}     {count}", font=font(17), fill="#d7e8e0")
+                d.text((535, yy + 7), gross, font=font(17, True), fill=LIME)
+            d.line((154, 806, 697, 806), fill="#66867c", width=2)
+            d.text((154, 829), "Illustrative gross / month", font=font(17, True), fill=WHITE)
+            d.text((510, 821), "INR 71,970", font=font(25, True), fill=LIME)
+            d.text((152, 864), "Before costs, taxes, fees, refunds, churn, and capacity.", font=font(13), fill="#d7e8e0")
+            card(d, (770, 366, 1800, 890), WHITE, outline="#d8e5dc", radius=20)
+            d.text((810, 398), "Gemini business workbench", font=font(25, True), fill=INK)
+            d.rounded_rectangle((1515, 390, 1748, 436), radius=20, fill=MINT)
+            d.text((1544, 402), "LIVE AI DEMO", font=font(16, True), fill=TEAL)
+            d.text((810, 468), "Choose your growth layer", font=font(21, True), fill=INK)
+            for i, (label, price, color) in enumerate([
+                ("Solo Coach", "INR 999", TEAL),
+                ("Growth Coach", "INR 3,999", "#287B91"),
+                ("Wellness Studio", "INR 9,999", "#b58a22"),
+            ]):
+                x = 810 + i * 310
+                card(d, (x, 510, x + 280, 580), "#f7faf8", outline="#d8e5dc", radius=12)
+                d.ellipse((x + 18, 533, x + 34, 549), fill=color)
+                d.text((x + 46, 519), label, font=font(17, True), fill=INK)
+                d.text((x + 46, 545), price, font=font(15), fill=MUTED)
+            d.text((810, 625), "Coach workflow", font=font(17, True), fill=MUTED)
+            card(d, (810, 656, 1748, 716), "#fbfcfb", outline="#cad8d0", radius=10)
+            d.text((838, 673), "Offer Architect  ·  Check-in Composer  ·  Session Builder", font=font(17), fill=INK)
+            d.text((810, 750), "Your specialty", font=font(17, True), fill=MUTED)
+            card(d, (810, 780, 1748, 838), "#fbfcfb", outline="#cad8d0", radius=10)
+            d.text((838, 796), "Fitness and everyday movement", font=font(18), fill=INK)
+            d.text((810, 856), "Only specialty + tool choice go to Gemini. Coach reviews every draft.", font=font(15), fill=TEAL)
         elif layout == "flow":
             labels = [("01", "YOUR LOGS", "Sleep · movement · stress · meal"), ("02", "GEMINI 4 NEON", "Optional next-step ideas"), ("03", "DECISION 1", "Grounding + safety check")]
             xs = [155, 730, 1305]
@@ -192,6 +214,36 @@ def render_scene(index, scene):
                     d.line((xs[i] + 456, 682, xs[i] + 548, 682), fill=CORAL, width=6)
                     d.polygon([(xs[i] + 548, 682), (xs[i] + 527, 668), (xs[i] + 527, 696)], fill=CORAL)
             d.text((155, 866), scene["tag"], font=font(22, True), fill=TEAL)
+        elif layout == "coach_tools":
+            layers = [
+                ("INR 999", "SOLO COACH", ["Offer Architect", "Check-in Composer", "Session Builder"], GREEN),
+                ("INR 3,999", "GROWTH COACH", ["Cohort Blueprint", "Retention Writer", "Referral Designer"], "#287B91"),
+                ("INR 9,999", "WELLNESS STUDIO", ["Service Ladder", "Capacity Playbook", "Workplace Pitch"], "#b58a22"),
+            ]
+            for i, (price, name, tools, color) in enumerate(layers):
+                x = 135 + i * 570
+                card(d, (x, 535, x + 500, 850), WHITE, outline="#d8e5dc", radius=22)
+                d.rounded_rectangle((x, 770, x + 500, 850), radius=22, fill=color)
+                d.rectangle((x, 770, x + 500, 794), fill=color)
+                d.text((x + 28, 794), price, font=font(27, True), fill=WHITE)
+                d.text((x + 28, 750), name, font=font(18, True), fill=TEAL)
+                for j, tool in enumerate(tools):
+                    yy = 700 - j * 52
+                    d.ellipse((x + 30, yy, x + 46, yy + 16), fill=[TEAL, CORAL, "#b58a22"][i])
+                    d.text((x + 62, yy - 5), tool, font=font(22, True), fill=INK)
+            d.text((135, 905), scene["tag"], font=font(20, True), fill=TEAL)
+        elif layout == "research":
+            cards = [
+                (155, "PERSONAL HEALTH AGENT", "Modular roles", "Separate the jobs: interpret, check, coach.", TEAL),
+                (1005, "BETTER HEALTH CONVERSATIONS", "Context-seeking", "Ask a useful question before guessing.", CORAL),
+            ]
+            for x, eyebrow, title, detail, color in cards:
+                card(d, (x, 570, x + 690, 815), WHITE, outline="#d8e5dc", radius=24)
+                d.text((x + 30, 610), eyebrow, font=font(18, True), fill=color)
+                d.text((x + 30, 670), title, font=font(32, True), fill=INK)
+                text_block(d, detail, (x + 30, 730), font(22), MUTED, 590, 8)
+            d.text((155, 880), scene["tag"], font=font(21, True), fill=CORAL)
+            d.text((155, 925), "Research inspires design; it does not validate Aayu.", font=font(18, True), fill=MUTED)
         elif layout == "foundations":
             labels = [("FOOD", "Build a plate that fits your day"), ("MOVEMENT", "Steps, strength, and sport"), ("SLEEP", "Notice routines and recovery"), ("STRESS", "Make room for a pause"), ("COMMUNITY", "Progress is stronger together")]
             x0, y = 145, 575
@@ -232,7 +284,7 @@ def render_scene(index, scene):
             d.text((180, 681), scene["tag"], font=font(26, True), fill=WHITE)
             d.text((142, 834), "Together, we grow stronger.", font=font(27, True), fill=LIME)
     # Repeat the brand footer on pale scenes.
-    if layout not in ("hero", "closing", "screen"):
+    if layout not in ("hero", "closing"):
         d.line((140, 1000, 1780, 1000), fill="#d7e3dc", width=2)
         d.text((140, 1013), "HOLISTIC WELLNESS  ·  SYNTHETIC DEMO", font=font(16, True), fill=MUTED)
     path = TMP / f"scene-{index:02d}.png"
@@ -295,13 +347,11 @@ def main():
     if not KEY:
         raise SystemExit("GEMINI_API_KEY is not configured. Retrieve it from the authorized Secret Manager account and retry.")
     TMP.mkdir(parents=True, exist_ok=True)
-    if not SCREEN.exists():
-        raise SystemExit("Live synthetic demo screenshot is missing; capture the verified public dashboard before building.")
-
     print("Generating Gemini narration clips...", flush=True)
     audio = [generate_audio(i, item["voice"]) for i, item in enumerate(SCENES)]
-    print("Generating a short Gemini Omni opening...", flush=True)
-    opener = generate_omni_opening()
+    print("Reusing the existing Gemini Omni opening...", flush=True)
+    existing_opener = OUT / ".video-work" / "omni-opening.mp4"
+    opener = existing_opener if existing_opener.exists() else generate_omni_opening()
     print("Rendering designed storyboard frames...", flush=True)
     images = [render_scene(i, item) for i, item in enumerate(SCENES)]
 
