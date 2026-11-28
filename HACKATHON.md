@@ -21,6 +21,8 @@ check-in, asks for a small daily plan, inspects its evidence, and chooses an act
 This is an event prototype, not a clinical service or a validated medical device.
 
 Public URL: https://holistic-wellness-310932231256.us-central1.run.app
+Submission video: [Aayu-Submission-Video.mp4](artifacts/pitch/Aayu-Submission-Video.mp4)
+Narration and storyboard: [Aayu-Submission-Video.md](artifacts/pitch/Aayu-Submission-Video.md)
 
 The public route accepts only three server-owned synthetic profiles and five fixed
 question IDs. It never reads the mobile app's WellnessStore or accepts real health

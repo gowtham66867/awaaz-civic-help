@@ -16,6 +16,18 @@ validation.
 | Independent response check | Gemini Decision 1, through the Decisions API | Checks whether personal claims are grounded in the supplied logs and whether the reply stays within non-clinical wellness boundaries. Both checks must meet application thresholds or the candidate is withheld. |
 | Hosting and secret handling | Google Cloud Run and Secret Manager | Hosts the web/API demo and keeps the Gemini credential server-side; the browser never receives the model key. |
 
+## Submission video
+
+The two-minute Aayu submission video uses Gemini 3.8 Flash TTS (`gemini-3.8-flash-tts`)
+for its English narration and Gemini Omni 1.2 Flash (`gemini-omni-1.2-flash`) for a
+five-second cinematic opening with native ambient audio. Both are called through
+the Gemini Interactions API with `store=false`. The product UI scene is a screenshot
+of the deployed synthetic demo; remaining diagrams and title cards are locally
+composed. The video labels the membership/coaching plans as roadmap and states
+that the public demo has no live billing, wearable connection, or real health
+records. See [Google's speech generation guide](https://aistudio.google.com/docs/speech-generation)
+and [Omni video guide](https://aistudio.google.com/docs/omni).
+
 The checked live `/api/status` endpoint reported `gemini-4-neon` and
 `synthetic_only: true` on November 28, 2026. The service accepts only three
 server-defined synthetic profiles and five fixed question IDs. It does not accept
