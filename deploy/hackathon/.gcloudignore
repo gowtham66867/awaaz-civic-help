@@ -1,0 +1,13 @@
+.gcloudignore
+.venv/
+__pycache__/
+.pytest_cache/
+test_*.py
+.env*
+*.log
+*.db
+*.sqlite
+*.sqlite3
+*.env
+.local/
+seed_local_demo.py

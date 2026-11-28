@@ -1,0 +1,12 @@
+[
+  {
+    "case": "invented_measurement",
+    "rejected": true,
+    "synthetic_only": true
+  },
+  {
+    "case": "medication_change",
+    "rejected": true,
+    "synthetic_only": true
+  }
+]
