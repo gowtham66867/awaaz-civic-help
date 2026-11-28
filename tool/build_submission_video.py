@@ -216,7 +216,7 @@ def render_scene(index, scene):
             d.text((155, 866), scene["tag"], font=font(22, True), fill=TEAL)
         elif layout == "coach_tools":
             layers = [
-                ("INR 999", "SOLO COACH", ["Offer Architect", "Check-in Composer", "Session Builder"], GREEN),
+            ("INR 999", "SOLO COACH", ["Offer Architect", "Check-in Composer", "Session Builder"], TEAL),
                 ("INR 3,999", "GROWTH COACH", ["Cohort Blueprint", "Retention Writer", "Referral Designer"], "#287B91"),
                 ("INR 9,999", "WELLNESS STUDIO", ["Service Ladder", "Capacity Playbook", "Workplace Pitch"], "#b58a22"),
             ]
