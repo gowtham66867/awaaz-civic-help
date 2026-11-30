@@ -1,0 +1,7 @@
+services:
+  awaaz:
+    build:
+      context: .
+      dockerfile: Dockerfile.awaaz
+    ports:
+      - "8080:8080"

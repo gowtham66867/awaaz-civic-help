@@ -33,6 +33,15 @@ delivery tracking, or real complaint filing is implemented.
 
 ## Build and run
 
+Judges can start the standalone civic web app without keys:
+
+```sh
+docker compose up --build
+```
+
+Then open http://localhost:8080. The container builds the Flutter web app and
+serves it on port 8080. The civic flow needs no `.env` file or API key.
+
 Flutter source: `lib/main_hackathon.dart` and
 `lib/screens/civic_grievance_screen.dart`.
 
