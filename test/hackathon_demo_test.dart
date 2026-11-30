@@ -6,8 +6,26 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:wellness_app/main_hackathon.dart';
+import 'package:wellness_app/screens/civic_grievance_screen.dart';
 
 void main() {
+  testWidgets('civic grievance is the dedicated hackathon entry screen',
+      (tester) async {
+    tester.view.physicalSize = const Size(390, 900);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    SharedPreferences.setMockInitialValues({});
+    await tester.pumpWidget(const HackathonApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CivicGrievanceScreen), findsOneWidget);
+    expect(find.text('Awaaz · Civic Help'), findsOneWidget);
+    expect(find.text('Say it once. We’ll help you file it.'), findsOneWidget);
+    expect(find.textContaining('not sent to a government'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   for (final width in [390.0, 1200.0]) {
     testWidgets('demo consent, confirmation and reload at width $width',
         (tester) async {
@@ -67,17 +85,17 @@ void main() {
               .widgetList<Text>(find.byType(Text))
               .map((t) => t.data)
               .join(' | '));
+      await tester.ensureVisible(find.text("Create today's plan"));
+      await tester.pumpAndSettle();
       expect(
           tester
-              .widgetList<FilledButton>(
-                  find.byWidgetPredicate((w) => w is FilledButton))
-              .single
+              .widget<FilledButton>(
+                  find.byKey(const ValueKey('create_today_plan')))
               .onPressed,
           isNull);
       await tester.ensureVisible(find.byType(Checkbox));
       await tester.tap(find.byType(Checkbox));
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text("Create today's plan"));
       await tester.tap(find.text("Create today's plan"));
       await tester.pumpAndSettle();
       expect(calls, 1);

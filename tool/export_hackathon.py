@@ -6,6 +6,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 root = Path(__file__).resolve().parent.parent
 files = [root / p for p in (
     ".gitignore", "pubspec.yaml", "pubspec.lock", "HACKATHON.md", "lib/main_hackathon.dart",
+    "lib/screens/civic_grievance_screen.dart",
+    "lib/screens/aayu_voice_intake_screen.dart",
+    "test/civic_grievance_test.dart",
+    "artifacts/pitch/Awaaz-Submission-Video.md",
+    "test/aayu_voice_intake_test.dart",
     "test/hackathon_demo_test.dart", "tool/build_hackathon.sh", "tool/export_hackathon.py",
     "assets/images/wellness_icon.png", "assets/audio/README.md",
     "lib/screens/premium_screen.dart", "lib/screens/workspace_screen.dart", "lib/services/premium_api.dart",

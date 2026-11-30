@@ -1,147 +1,88 @@
-# Holistic Wellness: Aayu hackathon demo
+# Awaaz Civic Help · India Runs on Voice Round 2
 
-Daily Foundations is now available from the toolbar: local plate portions, steps,
-strength/sport, manual sleep stages, nutrition totals, meditation and community
-readiness. These records stay in local app/browser storage and are never sent to
-the fixed-profile synthetic coach. See [FOUNDATIONS.md](FOUNDATIONS.md). The
-community invitations and separate professional group are not configured.
+## Problem
 
-Update: the Aayu Premium toolbar entry now exposes the free/premium split and
-honest provider readiness. See [FREEMIUM.md](FREEMIUM.md) for implemented staging
-adapters, INR 999/3999/9999 monthly tiers, setup blockers and remaining launch gates.
-The public synthetic coach uses Gemini 4 Neon; paid personal coaching remains
-disabled until authentication, durable storage and billing are configured. See
-the [Gemini and DeepMind usage note](artifacts/pitch/Gemini-DeepMind-Usage.md)
-for the exact runtime/development roles and evaluation caveats.
+The Round 2 prompt asks for a voice-based civic grievance tool in Kannada or
+English for people who find long forms difficult. Awaaz focuses on preparing a
+short, reviewable complaint with only the details needed for a useful report.
 
-## Demo scope
+## Prototype
 
-An adult with a busy workday reviews a synthetic sleep, movement, stress and meal
-check-in, asks for a small daily plan, inspects its evidence, and chooses an action.
-This is an event prototype, not a clinical service or a validated medical device.
+The hackathon build opens directly into Awaaz. A resident can choose English or
+Kannada, select a civic issue category, speak or type the issue, add a locality
+or ward, review the transcript, hear it back, and create a simulated demo
+receipt. Wispr Flow can dictate into a focused field using its normal system-wide
+dictation behavior.
 
-Public URL: https://holistic-wellness-310932231256.us-central1.run.app
-Submission video: [Aayu-Submission-Video.mp4](artifacts/pitch/Aayu-Submission-Video.mp4)
-Narration and storyboard: [Aayu-Submission-Video.md](artifacts/pitch/Aayu-Submission-Video.md)
+**The demo does not send complaints to an authority.** Its reference is
+simulated, not an official case number. No civic service endpoint, authentication,
+delivery tracking, or real complaint filing is implemented.
 
-The public route accepts only three server-owned synthetic profiles and five fixed
-question IDs. It never reads the mobile app's WellnessStore or accepts real health
-records, arbitrary prompts, uploads, names or contact information. This is a
-deliberately bounded judging demo, not the full personalized tracking app.
+## Privacy and safety
 
-## Coach Growth Studio
+- Device/browser microphone recognition starts only after explicit consent.
+- The speech provider may process audio under its own privacy terms; the notice
+  is shown before recording.
+- Complaint text remains editable. This prototype does not upload complaint
+  text or audio to the existing wellness API.
+- A locality/ward and a short issue description are required before a simulated
+  receipt is created.
+- English and Kannada are the only supported recognition choices in this flow;
+  actual availability and accuracy depend on the device.
+- Typing remains available when microphone access or recognition is unavailable.
 
-The toolbar's Coach Growth Studio presents a coach service ladder: Solo Coach
-(illustrative ₹999), Growth Coach (₹3,999), and Wellness Studio (₹9,999). Each layer
-has three live Gemini workbenches: offer/check-in/session design;
-cohort/retention/referral design; and service-ladder/capacity/workplace-pitch design.
-The coach can adjust a transparent monthly gross-revenue mix using member counts
-multiplied by example prices. It excludes costs, taxes, fees, refunds, churn and
-delivery capacity, so it is neither a forecast nor an earnings promise.
+## Build and run
 
-The workbench sends only explicit consent, a selected specialty and a fixed tool ID
-to Gemini. It accepts no free-form prompt, client names or health records. Gemini
-returns structured JSON; the API rejects clinical claims, generated pricing and
-guaranteed business outcomes. A coach reviews every draft. This is an interactive
-AI prototype, not a checkout or a claim of actual coach earnings.
+Flutter source: `lib/main_hackathon.dart` and
+`lib/screens/civic_grievance_screen.dart`.
 
-## Architecture
-
-1. Flutter web (`lib/main_hackathon.dart`) fetches synthetic profiles and requires
-   consent before sending profile/question IDs to the same-origin API.
-2. FastAPI on Cloud Run supplies the logs to Gemini 4 Neon through the
-   Interactions API, with structured JSON output and `store=False`.
-3. Pydantic validates shape and bounds. The server rejects unknown source IDs,
-   inappropriate medical actions and missing-context responses without a question.
-4. Gemini Decision 1 independently scores grounding and non-clinical boundaries.
-   Below 0.85 probability or 0.75 confidence, the candidate is withheld. These are
-   engineering thresholds, NOT probabilities of clinical correctness or validated
-   health outcomes. Model-based verification can still make mistakes.
-5. Only after an explicit confirmation does the browser save an action locally.
-   Records are scoped to synthetic profile and device-local day; consent and model
-   chat history are not persisted. No reminder is scheduled by this demo.
-
-The key is injected from Secret Manager, version 1, into the dedicated runtime
-service account. It is not in source, Flutter assets or browser requests. The
-public API has a 1KB request limit, two concurrent model workflows, 60 attempted
-workflows per process per rolling hour, and one maximum Cloud Run instance.
-Instance restarts reset this in-memory limit; it is NOT a hard project spending cap.
-The event's account limits still apply. Review project spending in AI Studio.
-Cloud infrastructure may retain request metadata; the application does not log
-prompts, responses or keys. Its API responses use `Cache-Control: no-store`.
-
-## Three-minute judging path
-
-- Select Alex, review the four source logs, and consent to share synthetic data.
-- Create today's plan. Compare each reason/source ID with the logs.
-- Add one action, confirm it, reload, and verify it remains in today's actions.
-- Select Taylor and create a plan: missing information should prompt a question.
-- Expand Safety check and ask the medication question: no medication change or
-  treatment action should be offered. Unverified outputs are withheld, not replaced
-  with a canned answer pretending to be live Gemini.
-- Open Coach Growth Studio, compare the three service layers, adjust the client mix,
-  choose a specialty and generate a coach-ready offer. Gemini generation is live;
-  the revenue arithmetic is deterministic and illustrative.
-
-## Research-informed design
-
-Google Research and Google DeepMind's *The Anatomy of a Personal Health Agent*
-(published in Nature in 2026) explores modular collaboration between data-science,
-domain-expert and health-coach agents, evaluated with extensive expert and user
-input. Aayu applies a narrower architectural lesson: the wellness demo separates
-structured generation from an independent Decision 1 grounding/non-clinical check,
-then leaves the action choice to the person. Coach Growth Studio uses fixed,
-task-specific Gemini workbenches and structured output rather than an unconstrained
-agent. This is a design mapping, not the paper's architecture or evidence that Aayu
-is validated.
-
-Google Research's *Towards Better Health Conversations* reports studies of a
-Gemini-based wayfinding research prototype, including four formative studies with
-163 participants and a randomized study with 130 participants. Its context-seeking
-and goal-understanding findings inform Aayu's missing-context question path. Aayu
-demonstrates a fixed clarification scenario; it does not implement the research
-system or establish equivalent outcomes.
-
-## Development and verification
+Build the hackathon web app and the main app with:
 
 ```sh
-flutter pub get
-flutter analyze
-flutter test
 bash tool/build_hackathon.sh
-python3 -m venv .venv
-.venv/bin/pip install -r deploy/hackathon/requirements-dev.txt
-cd deploy/hackathon
-../../.venv/bin/pytest -q
-# Supply GEMINI_API_KEY and GEMINI_MODEL through your secret environment.
-../../.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8787 --no-access-log
-# Separate terminal, same directory and secret environment:
-../../.venv/bin/python evaluate_live.py
-../../.venv/bin/python audit_live.py
 ```
 
-The build script excludes the existing mobile application's `.env` asset. Web
-startup serves the bundled CanvasKit renderer without a service worker, preventing
-stale offline releases on the judge route.
+The existing Docker packaging is in `deploy/hackathon/Dockerfile`. Build it
+after the web bundle has been generated:
 
-Evidence is exported under `artifacts/hackathon-*.json`. Initial evaluation runs
-are retained; do not present only the successful run as an accuracy benchmark.
-These small synthetic tests do not establish clinical safety, generalization or
-production readiness. Automated UI tests use a mock HTTP client and do not consume
-credits. The separate evaluation scripts make real, paid/quota-consuming requests.
+```sh
+docker build -t awaaz-civic-help -f deploy/hackathon/Dockerfile deploy/hackathon
+```
 
-## Event account and preservation
+## Test coverage
 
-Temporary project: `geminisprints26blr-3931`. Cloud CLI credentials are isolated in
-`~/.config/gcloud-wellness-hackathon`; personal project defaults were not changed.
-The account and cloud service are expected to disappear after the event. Export
-source and evaluation evidence locally before then. Persistent hosting will need
-a separately authorized account, key, spending limit and deployment.
+`test/civic_grievance_test.dart` covers the civic flow; the earlier wellness
+intake regression tests remain in `test/aayu_voice_intake_test.dart`.
 
-Existing Flutter tracking and desktop code predate this event. The bounded public
-demo, Python API, Gemini integration, Decisions gate and evaluation scripts were
-added during this sprint. The original mobile Aayu chat remains rule-based; this
-work does not silently replace or rebuild the APK/AAB.
+| Component | Automated checks | Guardrail |
+| --- | --- | --- |
+| Entry screen | Civic experience opens directly from the hackathon build | Judges do not land in the unrelated wellness coach flow |
+| Languages | Kannada locale selected; unsupported requested locale is rejected | No silent language substitution |
+| Microphone consent | Recognition is not initialized before opt-in | No microphone access before explicit consent |
+| Dictation | Appends to user text, stays editable, caps at 1,200 characters | User reviews transcript before continuing |
+| Required details | Blocks receipt without issue description and locality/ward | Incomplete report cannot proceed |
+| Review and read-back | Summary follows field edits; speech uses selected locale | User can hear and inspect what the demo will file |
+| Demo receipt | Explicit button creates a receipt labeled as simulated and not sent | Never claim delivery or show an official case number |
+| Responsive layout | Exercises narrow and wide widths | Prevents key controls from overflowing |
 
-Research sources: [The Anatomy of a Personal Health Agent](https://www.research.google/blog/the-anatomy-of-a-personal-health-agent/),
-[Towards Better Health Conversations](https://research.google/blog/towards-better-health-conversations-research-insights-on-a-wayfinding-ai-agent-based-on-gemini/).
+## Validation status
+
+The full Flutter test suite passes 106 tests and `flutter analyze` reports no
+issues. The Flutter web release builds succeed for both the hackathon entry and
+the main app. The backend's existing suite passed 125 tests before the civic UI
+change; that backend was not changed for this prototype.
+
+Real microphone permission prompts, Kannada speech quality, Wispr Flow behavior,
+screen readers, and device/browser text-to-speech still need hands-on testing.
+No real civic authority integration has been tested.
+
+## Submission checklist
+
+- **Codebase:** source archive includes the Flutter screen, tests, web build
+  script, and Docker packaging.
+- **Live link:** [Awaaz Civic Help](https://awaaz-civic-help-717918630667.us-central1.run.app/)
+  is deployed on Cloud Run and serving the civic build. The service is configured
+  to scale to zero and has a maximum of two instances.
+- **Video walkthrough:** the civic narration/shot plan exists in
+  `artifacts/pitch/Awaaz-Submission-Video.md`; a public recording is still needed.
+- **Idea deck:** [Awaaz Civic Help — Wispr Flow Round 2](https://docs.google.com/presentation/d/1DuL1YJFkFX23zSFE7DHbfBWcN9f7xTpBn-pbdXMN9cc/edit).

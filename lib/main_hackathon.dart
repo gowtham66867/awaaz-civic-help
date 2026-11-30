@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'screens/premium_screen.dart';
 import 'screens/foundations_screen.dart';
 import 'screens/coach_growth_screen.dart';
+import 'screens/civic_grievance_screen.dart';
 
 void main() => runApp(const HackathonApp());
 
@@ -14,7 +15,7 @@ class HackathonApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
-        title: 'Holistic Wellness | Aayu',
+        title: 'Awaaz | Civic Help',
         debugShowCheckedModeBanner: false,
         theme: ThemeData(
           useMaterial3: true,
@@ -25,7 +26,7 @@ class HackathonApp extends StatelessWidget {
                 borderRadius: BorderRadius.all(Radius.circular(8))),
           ),
         ),
-        home: const JudgeDemo(),
+        home: const CivicGrievanceScreen(),
       );
 }
 
@@ -283,6 +284,42 @@ class _JudgeDemoState extends State<JudgeDemo> {
                             padding: EdgeInsets.only(top: 8),
                             child: Text(
                                 'Live recommendations are unavailable until the event account is connected.')),
+                      const SizedBox(height: 16),
+                      Card(
+                        elevation: 0,
+                        color: const Color(0xffe8f3ef),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Row(
+                            children: [
+                              const Icon(Icons.record_voice_over_outlined,
+                                  color: Color(0xff17685b), size: 28),
+                              const SizedBox(width: 14),
+                              const Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text('Awaaz · Civic Help',
+                                        style: TextStyle(
+                                            fontWeight: FontWeight.w700)),
+                                    SizedBox(height: 4),
+                                    Text(
+                                        'Report a civic issue in Kannada or English. Review your complaint and location before a simulated demo filing.'),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              FilledButton.tonal(
+                                onPressed: () => Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                        builder: (_) =>
+                                            const CivicGrievanceScreen())),
+                                child: const Text('Open'),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
                       const SizedBox(height: 24),
                       LayoutBuilder(builder: (context, constraints) {
                         final logs = _logs(profile);
@@ -388,6 +425,7 @@ class _JudgeDemoState extends State<JudgeDemo> {
                 style: TextStyle(fontSize: 14))),
         Wrap(spacing: 8, runSpacing: 8, children: [
           FilledButton.icon(
+              key: const ValueKey('create_today_plan'),
               onPressed:
                   _ready && _consent && !_busy ? () => _ask('plan') : null,
               icon: const Icon(Icons.auto_awesome_outlined),

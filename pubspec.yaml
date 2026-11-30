@@ -35,6 +35,7 @@ dependencies:
   printing: ^5.13.1
   url_launcher: ^6.3.1
   speech_to_text: ^7.0.0
+  flutter_tts: ^4.2.5
   health: 13.1.4
   permission_handler: ^12.0.1
 
